@@ -116,9 +116,7 @@ describe("claim sampling reducer", () => {
       });
     });
 
-    // Currently fails: the reducer calls formatServerError without importing it, so a failed
-    // summary request throws a ReferenceError and the summary is left looking busy.
-    it.fails("records the error when the summary request fails", () => {
+    it("records the error when the summary request fails", () => {
       const state = dispatch(
         dispatch(initial(), REQUEST(ACTION_TYPE.GET_SAMPLING_SUMMARY)),
         ERROR(ACTION_TYPE.GET_SAMPLING_SUMMARY),
